@@ -72,6 +72,18 @@ page = f"""<!DOCTYPE html>
   footer{{margin-top:48px;color:var(--mut);font-size:13px;line-height:1.7;border-top:1px solid var(--line);padding-top:20px}}
   footer a{{color:var(--acc)}}
   @media(max-width:640px){{
+    table,thead,tbody{{display:block}}
+    thead{{position:sticky;top:0;z-index:1;background:var(--bg)}}
+    tr{{display:grid;grid-template-columns:3.25rem 1fr 1fr 1.25fr;align-items:baseline;
+      padding:6px 0;border-bottom:1px solid var(--line)}}
+    thead th,tbody td{{position:static;border:0;padding:4px 0;min-width:0}}
+    thead th{{letter-spacing:0;font-size:12px;text-transform:none;padding-block:8px}}
+    tr>:last-child{{grid-row:1;grid-column:2/-1;overflow-wrap:anywhere}}
+    tr>:first-child{{grid-row:1;grid-column:1}}
+    tr>:nth-child(2){{grid-column:2;text-align:left}}
+    tr>:nth-child(3){{text-align:center}}
+    tr>:nth-child(4){{white-space:normal}}
+    tbody td{{font-size:14px}}
     h1{{font-size:24px}} .hide-m{{display:none}} .wrap{{padding:24px 14px 60px}}
   }}
 </style>
